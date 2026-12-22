@@ -1,0 +1,89 @@
+diff --git a/src/inference.py b/src/inference.py
+index 0b417cc..8f44a49 100644
+--- a/src/inference.py
++++ b/src/inference.py
+@@ -1,3 +1,4 @@
++from pathlib import Path
+ from config import device
+ from transformers import SegformerImageProcessor, AutoModelForSemanticSegmentation
+ from diffusers.image_processor import VaeImageProcessor
+@@ -23,13 +24,35 @@ def inference_args():
+     return parser.parse_known_args()[0]
+ 
+ 
++
+ def get_image_file(image_url):
++    """
++    Support both remote image URLs and local image file paths.
++
++    Original try-off-anyone only used requests.get(image_url). When CatVTON calls
++    try-off-anyone from inside /api/product-cloth/extract, passing a localhost URL
++    such as http://127.0.0.1:7860/resource/... can time out because the same FastAPI
++    process is blocked by the subprocess. Therefore, local file paths are supported
++    here and returned directly to PIL.Image.open(...).
++    """
++    image_url = str(image_url)
++
++    local_path = Path(image_url)
++    if local_path.exists() and local_path.is_file():
++        return str(local_path)
++
++    if image_url.startswith("file:///"):
++        file_path = Path(image_url.replace("file:///", ""))
++        if file_path.exists() and file_path.is_file():
++            return str(file_path)
++
+     try:
+         image_response = requests.get(image_url, timeout=20)
+-    except Exception:
+-        raise "Provide valid url!"
+-    image_response.raise_for_status()
+-    return BytesIO(image_response.content)
++        image_response.raise_for_status()
++        return BytesIO(image_response.content)
++    except Exception as e:
++        raise ValueError(f"Provide valid url or local image path! Original error: {e}")
++
+ 
+ 
+ def generate_laydown(pipeline, cloth_image, mask, args):
+diff --git a/src/model/pipeline.py b/src/model/pipeline.py
+index f754853..345b760 100644
+--- a/src/model/pipeline.py
++++ b/src/model/pipeline.py
+@@ -44,8 +44,8 @@ class TryOffAnyone:
+         unet.set_attn_processor(skip_cross_attentions(unet))
+         load_checkpoint_in_model(fine_tuned_modules(unet), 'ckpt')
+ 
+-        self.unet = torch.compile(unet, backend='aot_eager' if device == 'mps' else 'inductor')
+-        self.vae = torch.compile(vae, mode='reduce-overhead')
++        self.unet = unet
++        self.vae = vae
+ 
+         torch.set_float32_matmul_precision('high')
+         torch.backends.cuda.matmul.allow_tf32 = True
+diff --git a/src/preprocessing.py b/src/preprocessing.py
+index e5cb760..f28d108 100644
+--- a/src/preprocessing.py
++++ b/src/preprocessing.py
+@@ -1,9 +1,11 @@
+ from config import device
+ from PIL import Image
++from pathlib import Path
+ from transformers import pipeline
+ import numpy as np
+ import torch
+ 
++RMBG_MODEL_DIR = Path(__file__).resolve().parents[1] / "ckpt" / "RMBG14"
+ 
+ def background_whitening(image, w, h):
+     background = Image.new('RGBA', (w, h), (255, 255, 255))
+@@ -13,7 +15,7 @@ def background_whitening(image, w, h):
+ 
+ def background_removal(image):
+     pipe = pipeline(
+-        "image-segmentation", model="briaai/RMBG-1.4", trust_remote_code=True, device=device
++        "image-segmentation", model=str(RMBG_MODEL_DIR), trust_remote_code=True, device=device
+     )
+     return pipe(image)
+ 

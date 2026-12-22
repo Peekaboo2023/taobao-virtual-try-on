@@ -1,0 +1,330 @@
+#catvton-taobao-floating-button {
+  position: fixed;
+  right: 24px;
+  top: 42%;
+  z-index: 2147483647;
+  width: 132px;
+  min-height: 56px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8a5a3b, #c99062);
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(72, 40, 22, 0.28);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+#catvton-taobao-floating-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 42px rgba(72, 40, 22, 0.36);
+}
+
+.catvton-float-main {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.catvton-float-sub {
+  font-size: 11px;
+  opacity: 0.88;
+}
+
+#catvton-taobao-modal,
+#catvton-preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(20, 12, 8, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+
+.catvton-modal-card {
+  width: 980px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 56px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fffaf4;
+  box-shadow: 0 28px 90px rgba(38, 19, 12, 0.32);
+  border: 1px solid rgba(124, 84, 56, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.catvton-modal-head,
+.catvton-preview-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 14px;
+  border-bottom: 1px solid rgba(124, 84, 56, 0.14);
+}
+
+.catvton-modal-title,
+.catvton-preview-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #4e2f22;
+}
+
+.catvton-modal-desc,
+.catvton-preview-desc {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #8a6a57;
+}
+
+.catvton-modal-close,
+.catvton-preview-close {
+  border: none;
+  background: #f0e1d4;
+  color: #5d3d2d;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 32px;
+  text-align: center;
+}
+
+.catvton-control-row {
+  padding: 14px 24px 4px;
+  display: grid;
+  grid-template-columns: 1fr 1.45fr;
+  gap: 16px;
+}
+
+.catvton-control-group {
+  background: #fff3e8;
+  border: 1px solid rgba(124, 84, 56, 0.14);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.catvton-control-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: #4e2f22;
+  margin-bottom: 8px;
+}
+
+.catvton-radio-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.catvton-radio-line label,
+.catvton-mode-option {
+  color: #5b4032;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.catvton-radio-line input,
+.catvton-mode-option input {
+  margin-right: 5px;
+}
+
+.catvton-mode-box {
+  display: grid;
+  gap: 8px;
+}
+
+.catvton-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.catvton-mode-option b {
+  display: block;
+  font-size: 13px;
+  color: #4e2f22;
+}
+
+.catvton-mode-option em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: #8a6a57;
+  margin-top: 2px;
+}
+
+.catvton-image-grid {
+  margin: 14px 24px;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+  padding: 2px 2px 8px;
+}
+
+.catvton-image-cell {
+  border: 2px solid transparent;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 6px 18px rgba(66, 40, 24, 0.10);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.catvton-image-cell:hover {
+  transform: translateY(-2px);
+}
+
+.catvton-image-cell.selected {
+  border-color: #a0663f;
+}
+
+.catvton-image-cell img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  background: #fff;
+  display: block;
+}
+
+.catvton-image-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  font-size: 11px;
+  color: #7e5c49;
+  background: #fff7ef;
+}
+
+.catvton-empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  text-align: center;
+  color: #7e5c49;
+  background: #fff3e8;
+  border-radius: 18px;
+}
+
+.catvton-modal-footer {
+  padding: 14px 24px 20px;
+  border-top: 1px solid rgba(124, 84, 56, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.catvton-selected-text {
+  color: #77513d;
+  font-size: 13px;
+}
+
+.catvton-submit-btn,
+#catvton-preview-open,
+#catvton-preview-reselect {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.catvton-submit-btn,
+#catvton-preview-open {
+  background: #8b5e3c;
+  color: #fff;
+}
+
+.catvton-submit-btn:disabled {
+  background: #cdb9a9;
+  cursor: not-allowed;
+}
+
+#catvton-preview-reselect {
+  background: #eee1d4;
+  color: #5b4032;
+}
+
+.catvton-preview-card {
+  width: 860px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 56px);
+  overflow: auto;
+  border-radius: 22px;
+  background: #fffaf4;
+  box-shadow: 0 28px 90px rgba(38, 19, 12, 0.32);
+  border: 1px solid rgba(124, 84, 56, 0.18);
+}
+
+.catvton-preview-compare {
+  padding: 20px 24px 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.catvton-preview-panel {
+  background: #fff3e8;
+  border: 1px solid rgba(124, 84, 56, 0.14);
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+}
+
+.catvton-preview-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: #4e2f22;
+  margin-bottom: 10px;
+}
+
+.catvton-preview-panel img {
+  width: 100%;
+  height: 440px;
+  object-fit: contain;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid rgba(124, 84, 56, 0.12);
+}
+
+.catvton-preview-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 24px 8px;
+}
+
+.catvton-preview-tip {
+  padding: 0 24px 22px;
+  color: #8a6a57;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .catvton-control-row,
+  .catvton-preview-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .catvton-preview-panel img {
+    height: 300px;
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "CatVTON 淘宝虚拟试穿助手",
+  "version": "1.2.0",
+  "description": "在淘宝/天猫商品详情页中选择商品图，支持纯服装图直接导入或模特图自动提取，并预览服装图后进入 CatVTON。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.taobao.com/*",
+    "*://taobao.com/*",
+    "*://*.tmall.com/*",
+    "*://tmall.com/*",
+    "*://*.tmall.hk/*",
+    "*://*.alicdn.com/*",
+    "*://*.tbcdn.cn/*",
+    "*://*.taobaocdn.com/*",
+    "http://127.0.0.1:7860/*",
+    "http://localhost:7860/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.taobao.com/*",
+        "*://taobao.com/*",
+        "*://*.tmall.com/*",
+        "*://tmall.com/*",
+        "*://*.tmall.hk/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "CatVTON 淘宝虚拟试穿助手"
+  }
+}
